@@ -60,8 +60,8 @@ class RoomController extends Controller
             })
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
-                    $query->where('room_number', 'like', '%'.$search.'%')
-                        ->orWhere('type', 'like', '%'.$search.'%');
+                    $query->whereLike('room_number', '%'.$search.'%')
+                        ->orWhereLike('type', '%'.$search.'%');
                 });
             })
             ->orderBy('room_number')
@@ -128,7 +128,7 @@ class RoomController extends Controller
         ])->all();
 
         $room->delete();
-        Storage::disk('public')->delete($paths);
+        Storage::disk(config('filesystems.room_photos_disk'))->delete($paths);
 
         return redirect()->route('rooms.index')->with('success', 'Kamar berhasil dihapus.');
     }

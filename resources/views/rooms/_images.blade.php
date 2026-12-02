@@ -17,10 +17,10 @@
     <div class="d-flex flex-wrap gap-3">
         @forelse ($room->images as $image)
             <div>
-                <a href="{{ asset('storage/'.$image->image_path) }}"
+                <a href="{{ $image->url() }}"
                    data-lightbox="room-{{ $room->id }}"
                    data-alt="Foto kamar {{ $room->room_number }}">
-                    <img src="{{ asset('storage/'.$image->thumbnail_path) }}"
+                    <img src="{{ $image->url(thumbnail: true) }}"
                          alt="Foto kamar {{ $room->room_number }}" width="120" class="img-thumbnail" loading="lazy">
                 </a>
                 @if ($canManage)

@@ -21,6 +21,10 @@ class RoomImageController extends Controller
 {
     public function store(Request $request, Room $room): RedirectResponse
     {
+        if (config('filesystems.room_photos_disk') === 's3' && ! config('filesystems.disks.s3.bucket')) {
+            throw ValidationException::withMessages(['images' => 'Penyimpanan foto belum dikonfigurasi.']);
+        }
+
         $request->validate([
             'images' => ['required', 'array', 'min:1', 'max:5'],
             'images.*' => ['required', 'image', 'mimes:jpeg,png,gif,webp', 'max:2048', 'dimensions:max_width=4000,max_height=4000'],
@@ -34,7 +38,7 @@ class RoomImageController extends Controller
         ]);
 
         $manager = new ImageManager(Driver::class, decodeAnimation: false);
-        $disk = Storage::disk('public');
+        $disk = Storage::disk(config('filesystems.room_photos_disk'));
         $paths = [];
 
         try {
@@ -76,7 +80,7 @@ class RoomImageController extends Controller
     public function destroy(RoomImage $roomImage): RedirectResponse
     {
         $roomImage->delete();
-        Storage::disk('public')->delete([$roomImage->image_path, $roomImage->thumbnail_path]);
+        Storage::disk(config('filesystems.room_photos_disk'))->delete([$roomImage->image_path, $roomImage->thumbnail_path]);
 
         return back()->with('success', 'Foto kamar berhasil dihapus.');
     }

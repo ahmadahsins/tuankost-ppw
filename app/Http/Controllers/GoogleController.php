@@ -57,7 +57,7 @@ class GoogleController extends Controller
         }
 
         $avatar = $profile->getAvatar();
-        $avatar = is_string($avatar) && strlen($avatar) <= 255 && str_starts_with($avatar, 'https://')
+        $avatar = is_string($avatar) && str_starts_with($avatar, 'https://') && filter_var($avatar, FILTER_VALIDATE_URL)
             ? $avatar
             : null;
 

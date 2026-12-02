@@ -18,7 +18,7 @@
                     <td>
                         @if ($room->coverImage)
                             <a href="{{ route('rooms.show', $room->slug) }}">
-                                <img src="{{ asset('storage/'.$room->coverImage->thumbnail_path) }}"
+                                <img src="{{ $room->coverImage->url(thumbnail: true) }}"
                                      width="64" alt="Foto kamar {{ $room->room_number }}" loading="lazy">
                             </a>
                         @else
