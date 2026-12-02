@@ -1,3 +1,12 @@
+@if ($room->images->isNotEmpty())
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('vendor/lightbox2/css/lightbox.min.css') }}">
+    @endpush
+    @push('scripts')
+        <script src="{{ asset('vendor/lightbox2/js/lightbox-plus-jquery.min.js') }}" defer></script>
+    @endpush
+@endif
+
 <section class="mt-4">
     <h2>Foto Kamar</h2>
 
@@ -8,7 +17,9 @@
     <div class="d-flex flex-wrap gap-3">
         @forelse ($room->images as $image)
             <div>
-                <a href="{{ asset('storage/'.$image->image_path) }}" target="_blank" rel="noopener">
+                <a href="{{ asset('storage/'.$image->image_path) }}"
+                   data-lightbox="room-{{ $room->id }}"
+                   data-alt="Foto kamar {{ $room->room_number }}">
                     <img src="{{ asset('storage/'.$image->thumbnail_path) }}"
                          alt="Foto kamar {{ $room->room_number }}" width="120" class="img-thumbnail" loading="lazy">
                 </a>

@@ -7,7 +7,7 @@
 <body>
     <h2>Halo, {{ $name }}.</h2>
     @if ($registered)
-        <p>Akun TuanKost Anda berhasil didaftarkan pada {{ $occurredAt }}.</p>
+        <p>Akun TuanKost Anda berhasil didaftarkan{{ ($viaGoogle ?? false) ? ' melalui Google' : '' }} pada {{ $occurredAt }}.</p>
         <p>Selamat datang! Anda dapat mengakses informasi dan pengelolaan kamar melalui aplikasi.</p>
     @else
         <p>Akun TuanKost Anda berhasil login pada {{ $occurredAt }}.</p>

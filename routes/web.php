@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\RoomImageController;
 use App\Http\Controllers\UserController;
@@ -7,9 +9,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [RoomController::class, 'home'])->name('home');
 Route::view('/about', 'about')->name('about');
+Route::get('/auth/google', [GoogleController::class, 'redirect'])->middleware('guest')->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/auth/google/link', [GoogleController::class, 'link'])->name('google.link');
+    Route::post('/notifications/read', [DashboardController::class, 'markAllRead'])
+        ->middleware('admin')->name('notifications.read');
     Route::resource('users', UserController::class)->except('show')->middleware('admin');
 
     Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');

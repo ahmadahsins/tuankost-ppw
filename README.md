@@ -65,6 +65,23 @@ Listener `SendAccountActivityEmail` ditemukan otomatis oleh Laravel untuk event 
 
 Untuk menguji, registrasikan akun contoh lalu cek inbox Sandbox. Logout dan login kembali untuk memeriksa email login. Hasil pengiriman masuk ke inbox Mailtrap Sandbox. Jika worker gagal, periksa `php artisan queue:failed`; setelah konfigurasi diperbaiki, ulangi job yang sesuai dengan `php artisan queue:retry ID_JOB`.
 
+## Login Google dan galeri (Pertemuan 13)
+
+Siapkan OAuth Client bertipe **Web application** di Google Cloud. Masukkan `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` ke `.env` serta daftarkan `http://localhost:8000/auth/google/callback` sebagai **Authorized redirect URI**. Jika aplikasi Google berstatus Testing, tambahkan akun yang akan dipakai ke daftar **Test users**.
+
+```powershell
+composer install
+php artisan config:clear
+php artisan migrate
+php artisan serve --host=localhost --port=8000
+```
+
+Buka `http://localhost:8000/login` agar host browser cocok dengan redirect URI. Di terminal kedua, jalankan `php artisan queue:work --tries=3`. Setelah memperbarui kode atau konfigurasi, jalankan `php artisan queue:restart` dan mulai kembali worker.
+
+- Pengguna baru menerima email sambutan saat pertama kali membuat akun melalui Google. Admin menerima pemberitahuan di Mailtrap serta bagian **Notifikasi Pengguna Baru** di Dashboard.
+- Untuk akun lama, masuk dengan kata sandi lalu pilih **Hubungkan akun Google** di Dashboard. Gunakan akun Google dengan alamat email yang sama. Setelah terhubung, tombol **Login dengan Google** dapat digunakan.
+- Klik thumbnail pada detail kamar untuk membuka Lightbox. Foto satu kamar dikelompokkan agar dapat ditelusuri dalam overlay.
+
 ## Pengujian otomatis
 
 Jalankan `php artisan test`. Konfigurasi pengujian memakai SQLite dalam memori dan tidak mengubah data MySQL aplikasi.

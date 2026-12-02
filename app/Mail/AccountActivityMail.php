@@ -21,6 +21,7 @@ class AccountActivityMail extends Mailable implements ShouldQueue
         public string $name,
         public bool $registered,
         public string $occurredAt,
+        public bool $viaGoogle = false,
     ) {
         $this->afterCommit();
     }

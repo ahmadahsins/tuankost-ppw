@@ -26,6 +26,10 @@
                     <button class="btn btn-primary" type="submit">Login</button>
                 </form>
 
+                @if (config('services.google.client_id') && config('services.google.client_secret'))
+                    <a class="btn btn-outline-dark mt-3" href="{{ route('google.redirect') }}">Login dengan Google</a>
+                @endif
+
                 <p class="mt-3 mb-0">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
             </div>
         </div>

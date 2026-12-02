@@ -38,7 +38,9 @@ class RoomImageTest extends TestCase
         $this->get($base.'/rooms')->assertOk()
             ->assertSee($base.'/storage/'.$images[0]->thumbnail_path);
         $this->get($base.'/rooms/'.$room->slug)->assertOk()
-            ->assertSee($base.'/storage/'.$images[1]->image_path);
+            ->assertSee($base.'/storage/'.$images[1]->image_path)
+            ->assertSee('data-lightbox="room-'.$room->id.'"', false)
+            ->assertSee('/vendor/lightbox2/js/lightbox-plus-jquery.min.js');
 
         $this->delete(route('room-images.destroy', $images[0]))->assertRedirect();
         $disk->assertMissing([$images[0]->image_path, $images[0]->thumbnail_path]);
